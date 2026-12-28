@@ -1,0 +1,61 @@
+# Planning for tstack
+
+tstack is the user's build workflow. Read its files each time. They change, so never rely on a remembered version.
+
+Find it at `~/Projects/tstack`, or clone `Timothytran109/tstack` from GitHub. If you can reach neither, stop and say so.
+
+| Read | For |
+|---|---|
+| `docs/specs/SPEC-TEMPLATE.md` in the project, or `templates/project/docs/specs/SPEC-TEMPLATE.md` in tstack for a new project | The spec's sections, and which are the user's |
+| `.workflow/LEAD.md` in the project, or `templates/project/.workflow/LEAD.md` in tstack | What counts as critical, and when reviews run |
+| `procedures/full-self-coding.md` in tstack | What Full Self-Coding asks, decides and stops for |
+
+Fill in only the user's sections of the template. Leave the lead's sections as the template has them.
+
+## Settings
+
+Show one table with every run setting in the template plus Maturity: the setting in plain words, your recommended value,
+and why it suits this project. For each, the user accepts, changes it, or says "lead decides". For "lead decides", write
+exactly that as the value.
+
+Ask separately about two choices that only the user can make. They live in the project's root `AGENTS.md`, not the spec:
+- **Full Self-Coding:** on or off. Recommend on for the user's own projects and off for work projects.
+- **Critical areas:** what would be hard to undo or notice if it went wrong, such as sign-in, payments or deleting data.
+  Ask in those words, then name the matching folders. If the code does not exist yet, write
+  `none yet; the lead adds the folder for: <areas>`.
+
+## Set up a new project
+
+Do this after the user approves the spec. The folder needs to be a git repo first (`git init -b main`).
+
+1. Run `~/Projects/tstack/install.sh project <folder>`. It keeps files that already exist.
+2. In `AGENTS.md`, set the Full Self-Coding line and the critical zones line. Set lint to `none`. Leave the test and build
+   placeholders, because the lead chooses the tools.
+3. Show the user what was added. Then give them these lines to run themselves, because tstack does not let agents
+   commit to `main`:
+
+       cd <folder>
+       git add -A
+       ALLOW_MAIN=1 git commit -m "Set up project and plan"
+
+4. Offer to create a private GitHub repo. Create it only after a yes.
+
+In an existing project, commit the planning files, the spec and any `AGENTS.md` change on a `feature/<feature>` branch.
+
+## Handoff message
+
+Give the user one message to paste into a new session opened in the project folder. Fill it in and drop lines that do
+not apply:
+
+    You are the lead. Follow .workflow/LEAD.md.
+    Build docs/specs/<feature>.md. It is approved. It is on the branch <branch>.
+    Before the first task, fill in the test and build commands and any "none yet" critical zones in AGENTS.md.
+    Values marked "lead decides" are yours to choose. Say what you chose.
+
+For Full Self-Coding with several features, use this instead of the second line:
+
+    Build every spec listed in docs/planning/app-plan.md, in that order, on one branch, feature/<app>.
+    Finish and check each feature before you start the next, and update .workflow/HANDOFF.md after each one,
+    so a new session can continue. Ask me once, at the end, about merging to main.
+
+Tell the user that building several specs in a row has not been tested in tstack yet.
