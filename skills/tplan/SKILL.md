@@ -15,6 +15,7 @@ recommendation with every question.
 - `docs/planning/<feature>.md`: what the user settled. For a whole app, start with `docs/planning/app-plan.md`.
 - `docs/specs/<feature>.md`: the spec. It is the single source of truth for what gets built.
 - `docs/planning/research-<topic>.md`: short research notes with links.
+- `docs/planning/learnings.md`: what earlier builds taught, written by the build session.
 
 A planning file has these headings: Goal, Settled (each decision and why), Open, Second opinions, Settings.
 Record only what the user decided. Keep your own unaccepted suggestions in the chat, so that a second model
@@ -25,6 +26,9 @@ reading the file gives an independent view.
 1. **Resume or start.** If a planning file for this work exists, read it, say in three lines where things stand,
    and go to the first step that is not done. Ask nothing it already settles.
    If the user wants to change a spec, follow [Changes](#changes).
+   Read `docs/planning/learnings.md` if it exists, and apply what it says to this plan.
+   If the project has code, read enough to know what exists that touches this idea, before you ask anything. Use a
+   helper agent for a large project. Tell the user in a few lines what is already there.
 2. **Restate.** Say in your own words what the user wants and what problem it solves. Wait for a yes or a
    correction. Save the goal.
 3. **Size it.** A single feature goes on to step 4. For a whole app, open
@@ -35,19 +39,26 @@ reading the file gives an independent view.
    - Ask about what the product does and for whom. Ask a technical question only when the answer affects cost,
      privacy, accounts, or something hard to undo. List other technical choices as "left to the lead".
    - Look up facts yourself, in the code or with web search, and cite them. Follow [Research](#research).
+   - When the user is unsure how a screen or flow should work, offer a throwaway mockup. Keep it outside the project, and
+     record what the user chose, not the mockup.
    - After each round, update the planning file before you ask the next one.
    - After about ten rounds, or sooner if the chat feels long, finish the round, save, and tell the user to start
      a new chat with "tplan, continue <feature>".
    - For a whole app, get a [second opinion](references/second-model.md) on the direction after the first round.
    Done when every remaining open item is either settled or marked "left to the lead" by the user.
 5. **Cut.** Suggest what to remove or save for later. Fewer polished features beat many rough ones. The user decides.
+   Everything cut goes under Out of scope in the spec, so that a builder does not add it back.
 6. **Settings.** If the project has `.workflow/LEAD.md`, or the user wants tstack for a new project, open
    [tstack.md](references/tstack.md) and follow its Settings section. Otherwise skip this step.
 7. **Write the spec.** Use the template that [tstack.md](references/tstack.md) names, or
    [plain-spec.md](references/plain-spec.md) for a project without tstack.
    - Say what must be true, not how to build it: "Usage history is still there after a restart", not "Store it in
      SQLite". Include a technical choice only if the user made it.
-   - Every acceptance criterion names something a person can check.
+   - Every acceptance criterion is followed by an indented line, `How to check:`, with an example the user can try and
+     what they should see. For a data pipeline, use a small sample input and the expected output.
+   - List each hard-to-undo choice the user made (where data lives, sign-in, cost) with its reason, under Constraints
+     (Limits in a plain spec), as `Decided: <choice>, because <why>`.
+   - For a data project, define the few terms people could read two ways, such as "active customer".
    - Aim for one page. Cut anything that would not change what gets built.
 8. **Check.** Look for gaps, contradictions and criteria nobody could check. For a whole app, the second model does
    this ([second-model.md](references/second-model.md)). For a single feature, reread the spec against the planning

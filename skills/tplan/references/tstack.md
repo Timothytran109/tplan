@@ -14,9 +14,9 @@ Fill in only the user's sections of the template. Leave the lead's sections as t
 
 ## Settings
 
-Show one table with every run setting in the template plus Maturity: the setting in plain words, your recommended value,
-and why it suits this project. For each, the user accepts, changes it, or says "lead decides". For "lead decides", write
-exactly that as the value.
+Recommend a value, with a reason, for the two the lead cannot guess: Maturity (how finished it must be) and the check-in
+level (how often the user is asked). List the other settings from the template in one short table, each with its template
+default or "lead decides". The user can change any of them. Write "lead decides" as the value where it applies.
 
 Ask separately about two choices that only the user can make. They live in the project's root `AGENTS.md`, not the spec:
 - **Full Self-Coding:** on or off. Recommend on for the user's own projects and off for work projects.
@@ -51,11 +51,13 @@ not apply:
     Build docs/specs/<feature>.md. It is approved. It is on the branch <branch>.
     Before the first task, fill in the test and build commands and any "none yet" critical zones in AGENTS.md.
     Values marked "lead decides" are yours to choose. Say what you chose.
+    When you finish, add 3 to 5 lines to docs/planning/learnings.md: what surprised you, and what the spec missed.
 
 For Full Self-Coding with several features, use this instead of the second line:
 
     Build every spec listed in docs/planning/app-plan.md, in that order, on one branch, feature/<app>.
     Finish and check each feature before you start the next, and update .workflow/HANDOFF.md after each one,
     so a new session can continue. Ask me once, at the end, about merging to main.
+    Read docs/planning/learnings.md before each feature. If it shows that a later spec is wrong, stop and tell me.
 
 Tell the user that building several specs in a row has not been tested in tstack yet.
