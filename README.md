@@ -16,6 +16,9 @@ session.
 | "Open a room on <question>" | You, Claude and Codex talk it through, up to 3 rounds |
 | `/tplan change <feature>` | Updates a spec that is not being built yet |
 
+When you plan for tstack, tplan also asks which team should build it: the lead alone, the lead with one builder, the lead
+with a builder and a reviewer, several builders and reviewers, or "lead decides".
+
 ## Install
 
 On the Mac, once:

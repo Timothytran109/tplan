@@ -69,7 +69,8 @@ Spec
 
 Settings
 32. After the interview, it recommends a maturity and a check-in level, with reasons. Other run settings show their
-    default or "lead decides". The user can change any of them.
+    default or "lead decides". The user can change any of them. It also lists five teams, from
+    "lead decides" to several builders and reviewers, recommends one, and the user picks. Required reviews always stay.
 33. The user alone decides Full Self-Coding and the critical folders. tplan writes both to the project's `AGENTS.md`.
 
 Check and handoff
